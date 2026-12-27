@@ -14,6 +14,6 @@ jobs:
         with:
           node-version: '20'
       - name: Check vocabulary data
-        run: node scripts/validate.cjs
+        run: node validate.cjs
       - name: Smoke-test standalone build
-        run: node scripts/build-standalone.cjs
+        run: node build-standalone.cjs

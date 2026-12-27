@@ -1,106 +1,79 @@
-# 日语 N5–N1 单词自测 · 2000 词
+# 日语单词自测 · N5–N1 + 大一上册
 
-一个零依赖、纯静态的日语单词自测网页。给出中文或日文题干，选择「熟悉」直接跳过，选择「不熟悉」才展开**词性 / 译文 / 读音**。覆盖初学到 N1，含 535 个副词与接续词。
+一个零依赖、纯静态的日语单词自测网页。给出中文或日文题干，选「熟悉」直接跳过，选「不熟悉」才展开**词性 / 译文 / 读音**。
 
-- 无需构建、无需后端、无需 npm install
-- GitHub Pages 开箱即用，本地双击 `index.html` 也能跑
+- 原 **2000 词**通用词库完整保留（N5→N1 分级）
+- 📘 **大一上册（教材）** 独立分类 **163 词**，来自《新时代大学日语》系列教材单词表
+- 其中 139 词为教材独有、新加入词库；另 24 词本就在通用词库里，只补了教材标记，不重复建条
+- 全库 **2139 词**，15 类词性（新增「惯用语」）
+- 无需构建、无后端、无 npm install；GitHub Pages 开箱即用
 - 复习清单保存在浏览器 localStorage，不上传任何数据
 
 ## ✨ 功能
 
 | 功能 | 说明 |
 | --- | --- |
-| 级别 | 全部 / N5 320 词 · N4 400 词 · N3 440 词 · N2 420 词 · N1 420 词 |
-| 词性筛选 | 副词、接续词・连词、动词、い形容词、な形容词、名词・サ变、外来语 |
+| 词库分类 | 全部词库（2139）/ 通用 N5–N1（1976）/ **📘 大一上册（教材）**（163）/ N5 / N4 / N3 / N2 / N1 |
+| 词性筛选 | 副词、接续词・连词、动词、い形容词、な形容词、名词・サ变、外来语、惯用语 |
 | 每轮题数 | 20 / 50（默认）/ 100 / 一轮全量，随机抽题 |
 | 出题方向 | 中文 / 日文混合、只出日文、只出中文 |
 | 答题流程 | 熟悉 → 跳过；不熟悉 → 展开词性 / 译文 / 读音 → 下一个 |
-| 复习 | 不熟词自动入清单，可「只练复习清单」，按级别 / 词性范围筛选 |
+| 复习 | 不熟词自动入清单，可「只练复习清单」，按当前分类范围筛选 |
 | 其他 | 进度条、结束页汇总、快捷键、深色模式、移动端适配 |
 
 快捷键：`1` / `←` 熟悉，`2` / `→` 不熟悉，`Enter` 下一个词。
 
 ## 🚀 部署到 GitHub Pages
 
-1. 在 GitHub 新建空仓库（建议名 `japanese-vocab-quiz`），把本目录内容上传：
-
-   ```bash
-   cd japanese-vocab-quiz
-   git init
-   git add .
-   git commit -m "feat: 日语 N5-N1 2000 词自测"
-   git branch -M main
-   git remote add origin https://github.com/<你的用户名>/japanese-vocab-quiz.git
-   git push -u origin main
-   ```
-
-2. 仓库 **Settings → Pages → Build and deployment**：Source 选 `Deploy from a branch`，Branch 选 `main` / `(root)`，保存。
-
-3. 约 1–2 分钟后访问 `https://<你的用户名>.github.io/japanese-vocab-quiz/`。
-
-`.nojekyll` 已内置，避免 GitHub Pages 的 Jekyll 处理静态文件。
-
-**本地使用**：直接双击 `index.html`（词库以普通 `<script>` 加载，`file://` 下可用）；若浏览器限制本地文件，起个静态服务器即可：
+本目录内文件**全部平铺在仓库根目录**（与已部署的 `yamataryuu/nihongo` 结构一致）。覆盖上传即可，无需改动 Pages 设置。
 
 ```bash
-python3 -m http.server 8000
-# 打开 http://localhost:8000/
+cd <本目录>
+git init
+git add .
+git commit -m "feat: 增加大一上册教材分类"
+git remote add origin https://github.com/<用户名>/<仓库名>.git
+git push -u origin main
 ```
 
-## 📁 目录结构
+已有仓库的话，直接把本目录内文件拖到仓库页面 **Add file → Upload files**，同名文件会覆盖，确认提交即可。约 1 分钟后刷新 `https://<用户名>.github.io/<仓库名>/`，分类下拉里会出现「📘 大一上册（教材）」。
+
+网页端上传时 `.gitignore` 是隐藏文件、容易漏，漏了不影响网站。`.nojekyll` 未包含（Pages 已验证可正常部署）；如需补，用 **Add file → Create new file** 建一个内容为空、名为 `.nojekyll` 的文件。
+
+## 📁 文件说明
 
 ```
-japanese-vocab-quiz/
-├── index.html                      # 主页面（Pages 入口）
-├── data/
-│   └── words.js                    # 2000 词词库，唯一数据源
-├── scripts/
-│   ├── validate.cjs                # 词库完整性校验
-│   └── build-standalone.cjs        # 生成离线单文件 dist/standalone.html
-├── .github/workflows/
-│   └── validate.yml                # CI：push / PR 自动校验词库
-├── README.md
-├── LICENSE                         # MIT
-├── .gitignore
-└── .nojekyll
+index.html                 主页面（Pages 入口，引用 words.js）
+words.js                   全站唯一词库（2139 词）
+validate.cjs               词库完整性校验
+build-standalone.cjs       生成离线单文件 dist/standalone.html
+validate.yml               GitHub Actions 配置（放到 .github/workflows/ 才生效）
+README.md / LICENSE / .gitignore
 ```
 
-## 📝 词库格式与维护
+> 本包为平铺结构，`validate.yml` 放在根目录时 CI 不会自动运行；想启用，在仓库网页端把它的路径改成 `.github/workflows/validate.yml`。本地随时可 `node validate.cjs` 手动校验。
 
-`data/words.js` 中每条一行，5 个字段：
+## 📝 词库格式
+
+`words.js` 中每条一行：
 
 ```js
 { level: "N1", jp: "曖昧", kana: "あいまい", pos: "な形容词", zh: "含糊、暧昧不清" },
+{ level: "N2", jp: "話題", kana: "わだい", pos: "名词", zh: "话题", book: "大一上册" },
 ```
 
-- `level`：`N5` / `N4` / `N3` / `N2` / `N1`
-- `pos`：名词、サ变名词、外来语（名词）、动词（五段 / 一段 / カ行变格）、サ变动词（〜する）、い形容词、な形容词、副词、接续词・连词、连体词、代词等（合法值见 `scripts/validate.cjs`）
-- `kana` 必须是纯假名；`jp` 与 `zh` 需全库唯一（中文题干靠译文反查，重复会产生歧义）
+- `level`：N5 / N4 / N3 / N2 / N1
+- `pos`：名词、サ变名词、外来语（名词）、动词（五段 / 一段 / カ行变格）、サ变动词（〜する）、い形容词、な形容词、副词、接续词・连词、连体词、代词、感叹词、接头辞、接尾辞、惯用语
+- `book`：可选，值为 `"大一上册"` 时该词进入教材分类。**已在通用词库中的教材词只加此标记，不重复建条**，避免同一词出现两次
+- `kana` 必须是纯假名；`jp` 与 `zh` 需全库唯一（中文题干靠译文反查）
 
-改完执行校验，CI 也会在 push / PR 时自动跑：
-
-```bash
-node scripts/validate.cjs
-```
-
-想导出一个可离线分发的单文件：
-
-```bash
-node scripts/build-standalone.cjs   # 输出到 dist/standalone.html（dist/ 已忽略）
-```
-
-这样词库始终只有一份，不会出现单文件版与网页版不同步。
+改完执行 `node validate.cjs`。导出离线单文件：`node build-standalone.cjs`。
 
 ## ⚠️ 说明
 
-- 级别划分按常用度与难度**参考编排**，并非 JLPT 官方词表（官方不公布固定词表），边界处可能有个别词偏易 / 偏难。
-- 约 1200 条读音由假名转换生成并经人工校正表兜底（如「真っ」系列、四字熟语），抽查无误；极个别冷门复合词若发现偏差，直接改 `kana` 字段并提 PR 即可。
-- 复习清单存在浏览器 localStorage，换浏览器、换设备、换域名不会同步；清空浏览器数据会一并清除。
-- 全站静态、无网络请求、无统计脚本。
-
-## 🤝 贡献
-
-欢迎补词、修读音、修译文：编辑 `data/words.js` → `node scripts/validate.cjs` 通过 → 提交 PR。请勿直接改 `index.html` 里的逻辑来增删词条。
+- 教材词条按 12 张图片中的**印刷单词表**逐条录入，手写笔记、涂改、圈注均未收录；读音按书中括号内假名，释义沿用教材中文。
+- 通用 2000 词的级别划分按常用度与难度参考编排，并非 JLPT 官方词表；教材词的 `level` 统一标为 N2 便于兼容既有筛选，实际以「大一上册」分类为准。
+- 复习清单存在浏览器 localStorage，换设备 / 清缓存不会同步。
 
 ## 📄 许可
 
